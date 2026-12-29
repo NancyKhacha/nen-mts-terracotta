@@ -1,4 +1,4 @@
-/* НЭН × МТС, «Здесь были дети». Шрифты, красный и белые плашки — по гайду МТС «Телеком-гайд 2.0». Фон снят с фото зала. */
+/* НЭН × МТС, «Здесь были дети». Шрифты и красный — по гайду МТС «Телеком-гайд 2.0». Фон снят с фото зала. */
 @font-face{font-family:"MTS Wide";src:url(assets/fonts/MTSWide-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:"MTS Text";src:url(assets/fonts/MTSText-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"MTS Text";src:url(assets/fonts/MTSText-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
@@ -40,11 +40,22 @@ h1 span{display:block;font-size:22px;line-height:1.16;margin-top:14px}
 
 .sec{max-width:calc(1200px + var(--pad)*2);margin:auto;padding:var(--sec) var(--pad) 0}
 .cols>*+*{margin-top:20px}
-.mts{margin-top:40px;background:var(--white);color:var(--ink);border-radius:24px;padding:26px 24px 28px}
+.mts{position:relative;margin:80px 0 44px;background:var(--mts);color:var(--white);font:500 20px/1.5 var(--body)}
+.mts::before,.mts::after{content:"";position:absolute;left:0;right:0}
+.mts::before{top:12px;height:24px;background:url(assets/img/key-ink.svg) 0 0/28px 24px round no-repeat;background-repeat:round no-repeat}
+.mts::after{top:calc(100% - 1px);height:53px;background:url(assets/img/eave.svg) 0 0/60px 55px;background-repeat:round no-repeat}
+.mts__in{max-width:calc(1200px + var(--pad)*2);margin:auto;padding:64px var(--pad) 36px}
+.mts__orn{display:none}
+.red{color:var(--mts)}
+.sec+.sec::before{content:"";display:block;height:24px;margin-bottom:64px;background:url(assets/img/key-sand.svg) 0 0/28px 24px;background-repeat:round no-repeat;opacity:.5}
+.seal{display:flex;align-items:center;gap:20px;margin-top:28px;color:var(--men)}
+.seal span{flex:none;font:400 40px/1.05 "Songti SC","STSong","Noto Serif CJK SC","Noto Serif SC","SimSun",serif;writing-mode:vertical-rl;border:3px solid;padding:10px 8px;border-radius:4px;transform:rotate(-3deg)}
+.seal figcaption{font-size:18px;line-height:1.4;max-width:260px}
+.num{display:block;font:400 56px/1 "Songti SC","STSong","Noto Serif CJK SC","Noto Serif SC","SimSun",serif;color:var(--men);margin-bottom:16px}
 
 .lead{font-size:20px}
 h2+p{margin-top:20px}
-.prints__text p+h2{margin-top:72px}
+.prints__text .seal+h2{margin-top:72px}
 .prints__wall{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px 2px;margin-top:40px}
 .p{width:100%;height:auto;aspect-ratio:100/124;transform:rotate(var(--r)) scale(var(--s));transition:opacity .5s var(--d);overflow:visible}
 .p--m,.c-m{color:var(--men)} .p--w,.c-w{color:var(--women)} .p--k,.c-k{color:var(--kids)}
@@ -89,10 +100,14 @@ html:not(.js) .paint__under{display:none}
   .hero__text p{margin-top:12px}
   .cols{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--gap);align-items:start}
   .cols>*+*{margin-top:0}
-  .mts{margin-top:64px;border-radius:32px;padding:44px 48px 48px;font-size:22px}
-  .mts p{max-width:880px}
+  .mts{margin:112px 0 70px;font-size:26px;line-height:1.45}
+  .mts__in{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:96px;align-items:center;padding-top:88px;padding-bottom:56px}
+  .mts__orn{display:block;width:260px;height:260px}
+  .mts::before{top:16px}
+  .mts::after{height:86px;background-size:96px 88px}
+  .sec+.sec::before{margin-bottom:112px}
   h2+p{margin-top:28px}
-  .prints__text p+h2{margin-top:112px}
+  .prints__text .seal+h2{margin-top:112px}
   .prints{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:start}
   .prints__wall{margin:0;position:sticky;top:112px;gap:8px 4px}
   .faces__row{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:56px}
@@ -113,4 +128,5 @@ html:not(.js) .paint__under{display:none}
   .prints__wall{order:1}
   .prints__text p:nth-last-child(-n+2){order:2}
   .prints__text p:nth-last-child(2){margin-top:40px}
+  .prints::before{flex:none}
 }
