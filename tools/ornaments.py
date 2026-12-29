@@ -1,4 +1,4 @@
-"""Орнаменты эпохи Цинь: торец черепицы с облаками, пластины доспеха, зеркало, меандр. Рисуются кодом в assets/img."""
+"""Орнаменты эпохи Цинь: торец черепицы с облаками, пластины доспеха, план гробницы, пояс из пластин. Рисуются кодом в assets/img."""
 import math,pathlib
 O=pathlib.Path(__file__).resolve().parents[1]/'assets/img'; RED='#ff0032'; INK='#0d0a09'
 P=lambda pts:'M'+'L'.join(f'{x:.1f} {y:.1f}' for x,y in pts)
@@ -26,11 +26,10 @@ for r in range(4):
         x,y=8+c*97,8+r*97
         b+=f'<rect x="{x}" y="{y}" width="93" height="93" rx="6" fill="none" stroke="{INK}" stroke-width="8"/>'+''.join(f'<circle cx="{x+dx}" cy="{y+dy}" r="6" fill="{INK}"/>' for dx,dy in((24,24),(69,24),(24,69),(69,69)))+f'<path d="M{x+46.5} {y+34}v26" stroke="{INK}" stroke-width="8" stroke-linecap="round"/>'
 svg('armor.svg',400,400,b)
-def key(x,y,s,w,c): return f'<path transform="translate({x} {y}) scale({s})" d="M0 22H22V2H4V16H16V8H10" fill="none" stroke="{c}" stroke-width="{w}"/>'
-# бронзовое зеркало: меандр в квадрате внутри круга, земля и небо
-m=f'<g fill="none" stroke="{INK}" stroke-width="8"><circle cx="200" cy="200" r="196"/><circle cx="200" cy="200" r="170"/><rect x="92" y="92" width="216" height="216"/><circle cx="200" cy="200" r="26"/></g>'
-for q in range(4):
-    m+=f'<g transform="rotate({q*90} 200 200)">'+''.join(key(104+i*48,104,1.7,4.4,INK) for i in range(3))+f'<path d="M200 92V58M176 58H224" stroke="{INK}" stroke-width="8" fill="none"/></g>'
-svg('mirror.svg',400,400,m)
-svg('key-sand.svg',28,24,key(1,0,1,2,'#e8d6b0').replace('M0 22','M-2 22').replace('H22V2','H22M22 23V2')+'<path d="M22 22H28" stroke="#e8d6b0" stroke-width="2"/>')
-svg('key-ink.svg',28,24,(O/'key-sand.svg').read_text().split('24">',1)[1][:-6].replace('#e8d6b0',INK))
+# план гробницы сверху: две прямоугольные стены и ступенчатый холм в южной части
+r=lambda x,y,w,h,sw:f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="none" stroke="{INK}" stroke-width="{sw}"/>'
+svg('plan.svg',400,400,r(92,4,216,392,8)+r(142,66,116,268,8)+''.join(r(160+k,236+k,80-2*k,80-2*k,5) for k in(0,12,24))+f'<rect x="194" y="270" width="12" height="12" fill="{INK}"/>')
+# пояс из пластин доспеха: внахлест, с заклепками
+def plate(c): return f'<path d="M2 1.5H30V18Q30 22.5 25.5 22.5H6.5Q2 22.5 2 18Z" fill="none" stroke="{c}" stroke-width="2"/>'+''.join(f'<circle cx="{x}" cy="{y}" r="1.7" fill="{c}"/>' for x in(8.5,23.5) for y in(7.5,16.5))
+svg('plates-sand.svg',32,24,plate('#e8d6b0'))
+svg('plates-ink.svg',32,24,plate(INK))
