@@ -1,0 +1,116 @@
+/* НЭН × МТС, «Здесь были дети». Шрифты, красный и белые плашки — по гайду МТС «Телеком-гайд 2.0». Фон снят с фото зала. */
+@font-face{font-family:"MTS Wide";src:url(assets/fonts/MTSWide-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"MTS Text";src:url(assets/fonts/MTSText-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"MTS Text";src:url(assets/fonts/MTSText-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{
+  --bg:#0d0a09; --text:#f1e8df; --soft:#b9aca1; --men:#e8d6b0; --women:#ff78b4; --kids:#45b5ff; --mts:#ff0032; --white:#fff; --ink:#1d2023;
+  --head:"MTS Wide",Arial,sans-serif; --body:"MTS Text",Arial,sans-serif;
+  --pad:20px; --gap:20px; --sec:104px;
+}
+*{box-sizing:border-box;margin:0}
+html,body{overflow-x:clip}
+html{scroll-padding-top:120px;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font:400 18px/1.55 var(--body)}
+img,canvas{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--text);outline-offset:4px}
+p+p{margin-top:16px}
+h1,h2{font-family:var(--head);font-weight:500;overflow-wrap:break-word;min-width:0;text-wrap:balance}
+h2{font-size:28px;line-height:1.12}
+
+.bar{position:fixed;inset:0 0 auto;z-index:5;padding:12px var(--pad);background:linear-gradient(var(--bg),transparent)}
+.bar--on{background:var(--bg)}
+.bar__in{max-width:1200px;margin:auto;display:flex;justify-content:space-between;align-items:center}
+.bar__logo svg{display:block;height:40px;width:auto}
+.btn{display:inline-block;font:500 20px/1.2 var(--body);color:var(--white);background:var(--mts);border:0;border-radius:12px;padding:10px 18px;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn:hover{color:var(--bg);background:var(--white)}
+.btn:active{transform:translateY(1px)}
+.btn--line{background:none;box-shadow:inset 0 0 0 2px var(--text);color:var(--text);flex:none}
+
+.hero{position:relative}
+.hero img{width:100%;height:62vh;height:62svh;object-fit:cover;object-position:50% 0}
+.hero picture{display:block;position:relative}
+.hero picture::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,var(--bg))}
+.hero__text{position:relative;margin-top:-72px;padding:0 var(--pad)}
+h1{font-size:44px;line-height:1}
+h1 span{display:block;font-size:22px;line-height:1.16;margin-top:14px}
+.hero__text p{margin-top:14px}
+.hero__when{color:var(--soft)}
+
+.sec{max-width:calc(1200px + var(--pad)*2);margin:auto;padding:var(--sec) var(--pad) 0}
+.cols>*+*{margin-top:20px}
+.mts{margin-top:40px;background:var(--white);color:var(--ink);border-radius:24px;padding:26px 24px 28px}
+
+.lead{font-size:20px}
+h2+p{margin-top:20px}
+.prints__text p+h2{margin-top:72px}
+.prints__wall{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px 2px;margin-top:40px}
+.p{width:100%;height:auto;aspect-ratio:100/124;transform:rotate(var(--r)) scale(var(--s));transition:opacity .5s var(--d);overflow:visible}
+.p--m,.c-m{color:var(--men)} .p--w,.c-w{color:var(--women)} .p--k,.c-k{color:var(--kids)}
+.p--m{--s:1} .p--w{--s:.82} .p--k{--s:.6}
+b{font-weight:500}
+.js .prints__wall:not(.on) .p{opacity:0}
+
+.faces__row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:40px}
+.faces__row img{width:100%;height:auto}
+
+.paint{position:relative;margin-top:40px;cursor:crosshair;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.paint img{width:100%;height:auto;aspect-ratio:3/5;object-fit:cover;pointer-events:none}
+.paint canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.paint__under{margin-top:16px;display:flex;flex-direction:column;align-items:flex-start;gap:16px;color:var(--soft)}
+html:not(.js) .paint__under{display:none}
+
+.portal__pic{margin-top:40px}
+.portal img{width:100%;height:auto}
+
+.look ol{list-style:none;padding:0;margin-top:40px;display:grid;gap:28px}
+.look li b{display:block;font-size:22px;line-height:1.3;margin-bottom:8px}
+.look__more{margin-top:40px;color:var(--soft);max-width:680px}
+
+.foot{max-width:calc(1200px + var(--pad)*2);margin:var(--sec) auto 0;padding:24px var(--pad) 40px;color:var(--soft);font-size:16px}
+.foot p+p{margin-top:4px}
+
+@media (min-width:600px){.paint img{aspect-ratio:3/2}}
+@media (min-width:1000px){
+  :root{--pad:40px;--gap:48px;--sec:168px}
+  body{font-size:20px}
+  h2{font-size:44px;line-height:1.08}
+  .lead{font-size:26px;line-height:1.5}
+  .lead p{max-width:920px}
+  .bar__logo svg{height:48px}
+  .hero{height:100vh;min-height:640px;max-height:1200px;overflow:clip}
+  .hero picture{height:100%}
+  .hero img{height:100%;object-position:50% 0}
+  .hero picture::after{inset:75% 0 0}
+  .hero__text{position:absolute;margin:0;padding:0;top:112px;left:56%;width:min(41%,640px)}
+  h1{font-size:clamp(44px,4.4vw,80px)}
+  h1 span{font-size:clamp(22px,1.8vw,32px)}
+  .hero__text p{margin-top:12px}
+  .cols{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--gap);align-items:start}
+  .cols>*+*{margin-top:0}
+  .mts{margin-top:64px;border-radius:32px;padding:44px 48px 48px;font-size:22px}
+  .mts p{max-width:880px}
+  h2+p{margin-top:28px}
+  .prints__text p+h2{margin-top:112px}
+  .prints{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:start}
+  .prints__wall{margin:0;position:sticky;top:112px;gap:8px 4px}
+  .faces__row{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:56px}
+  .paint{margin-top:56px}
+  .paint__under p{max-width:640px}
+  .paint__under{flex-direction:row;justify-content:space-between;align-items:center}
+  .portal__pic{margin-top:56px}
+  .look ol{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+}
+@media (prefers-reduced-motion:reduce){.p{transition:none}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media (min-width:600px) and (max-width:999px){.hero__text{margin-top:-40px}}
+@media (min-width:1000px) and (max-width:1599px){.hero__text{top:96px}.hero__text p{font-size:18px;margin-top:12px}h1{font-size:clamp(44px,4vw,60px)}h1 span{font-size:22px;margin-top:10px}}
+/* До 1000 px стена стоит сразу после абзаца с процентами, который объясняет цвета. */
+@media (max-width:999px){
+  .prints{display:flex;flex-direction:column}
+  .prints__text{display:contents}
+  .prints__wall{order:1}
+  .prints__text p:nth-last-child(-n+2){order:2}
+  .prints__text p:nth-last-child(2){margin-top:40px}
+}
