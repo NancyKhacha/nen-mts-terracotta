@@ -26,9 +26,9 @@ for r in range(4):
         x,y=8+c*97,8+r*97
         b+=f'<rect x="{x}" y="{y}" width="93" height="93" rx="6" fill="none" stroke="{INK}" stroke-width="8"/>'+''.join(f'<circle cx="{x+dx}" cy="{y+dy}" r="6" fill="{INK}"/>' for dx,dy in((24,24),(69,24),(24,69),(69,69)))+f'<path d="M{x+46.5} {y+34}v26" stroke="{INK}" stroke-width="8" stroke-linecap="round"/>'
 svg('armor.svg',400,400,b)
-# план гробницы сверху: две прямоугольные стены и ступенчатый холм в южной части
+# план гробницы сверху: внешняя стена 2187×970 м, внутренняя 1337×595 м, холм ок. 350×345 м в южной части, три уступа
 r=lambda x,y,w,h,sw:f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="none" stroke="{INK}" stroke-width="{sw}"/>'
-svg('plan.svg',400,400,r(92,4,216,392,8)+r(142,66,116,268,8)+''.join(r(160+k,236+k,80-2*k,80-2*k,5) for k in(0,12,24))+f'<rect x="194" y="270" width="12" height="12" fill="{INK}"/>')
+svg('plan.svg',400,400,r(113,4,174,392,8)+r(146.5,80,107,240,8)+''.join(r(168+k,236+k,64-2*k,64-2*k,5) for k in(0,11,22)))
 # пояс из пластин доспеха: внахлест, с заклепками
 def plate(c): return f'<path d="M2 1.5H30V18Q30 22.5 25.5 22.5H6.5Q2 22.5 2 18Z" fill="none" stroke="{c}" stroke-width="2"/>'+''.join(f'<circle cx="{x}" cy="{y}" r="1.7" fill="{c}"/>' for x in(8.5,23.5) for y in(7.5,16.5))
 svg('plates-sand.svg',32,24,plate('#e8d6b0'))
