@@ -1,4 +1,4 @@
-/* НЭН × МТС, «Здесь были дети». Шрифты и красный — по гайду МТС «Телеком-гайд 2.0». Фон снят с фото зала. */
+/* НЭН × МТС, «Он взял с собой восемь тысяч солдат». Шрифты и красный — по гайду МТС «Телеком-гайд 2.0». Фон снят с фото зала. */
 @font-face{font-family:"MTS Wide";src:url(assets/fonts/MTSWide-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:"MTS Text";src:url(assets/fonts/MTSText-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"MTS Text";src:url(assets/fonts/MTSText-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
@@ -51,13 +51,14 @@ h1 span{display:block;font-size:22px;line-height:1.16;margin-top:14px}
 
 .lead{font-size:20px}
 h2+p{margin-top:20px}
-.prints__text p+h2{margin-top:72px}
-.prints__wall{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px 2px;margin-top:40px}
-.p{width:100%;height:auto;aspect-ratio:100/124;transform:rotate(var(--r)) scale(var(--s));transition:opacity .5s var(--d);overflow:visible}
-.p--m,.c-m{color:var(--men)} .p--w,.c-w{color:var(--women)} .p--k,.c-k{color:var(--kids)}
-.p--m{--s:1} .p--w{--s:.82} .p--k{--s:.6}
+.pack__box{margin-top:48px}
+.pack__name{font:500 22px/1.2 var(--head)}
+.pack ul{list-style:none;padding:0;margin-top:16px}
+.pack li{display:grid;grid-template-columns:128px minmax(0,1fr);gap:16px;align-items:baseline;padding:14px 0;border-top:1px solid #3a312b;line-height:1.35}
+.pack li b{font:500 40px/1 var(--head);color:var(--men);font-variant-numeric:tabular-nums}
+.pack .c-w b{color:var(--women)} .pack .c-k b{color:var(--kids)}
+.pack__note{margin-top:20px;color:var(--soft)}
 b{font-weight:500}
-.js .prints__wall:not(.on) .p{opacity:0}
 
 .faces__row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:40px}
 .faces__row img{width:100%;height:auto}
@@ -98,23 +99,16 @@ b{font-weight:500}
   .mts::after{height:86px;background-size:96px 88px}
   .sec+.sec::before{margin-bottom:112px}
   h2+p{margin-top:28px}
-  .prints__text p+h2{margin-top:112px}
-  .prints{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:start}
-  .prints__wall{margin:0;position:sticky;top:112px;gap:8px 4px}
+  .pack{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 96px;align-items:start}
+  .pack::before{grid-column:1/-1}
+  .pack__box{margin-top:0}
+  .pack__name{font-size:28px}
+  .pack li{grid-template-columns:200px minmax(0,1fr);gap:24px;padding:18px 0}
+  .pack li b{font-size:60px}
   .faces__row{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:56px}
   .show,.portal__pic{margin-top:56px}
   .look ol{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
 }
-@media (prefers-reduced-motion:reduce){.p{transition:none}}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media (min-width:600px) and (max-width:999px){.hero__text{margin-top:-40px}}
 @media (min-width:1000px) and (max-width:1599px){.hero__text{top:96px}.hero__text p{font-size:18px;margin-top:12px}h1{font-size:clamp(44px,4vw,60px)}h1 span{font-size:22px;margin-top:10px}}
-/* До 1000 px стена стоит сразу после абзаца с процентами, который объясняет цвета. */
-@media (max-width:999px){
-  .prints{display:flex;flex-direction:column}
-  .prints__text{display:contents}
-  .prints__wall{order:1}
-  .prints__text p:nth-last-child(-n+2){order:2}
-  .prints__text p:nth-last-child(2){margin-top:40px}
-  .prints::before{flex:none}
-}
