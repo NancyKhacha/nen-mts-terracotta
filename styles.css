@@ -22,7 +22,7 @@ h2{font-size:28px;line-height:1.12}
 .bar{position:fixed;inset:0 0 auto;z-index:5;padding:12px var(--pad);background:linear-gradient(var(--bg),transparent)}
 .bar--on{background:var(--bg)}
 .bar__in{max-width:1200px;margin:auto;display:flex;justify-content:space-between;align-items:center}
-.bar__logo svg{display:block;height:40px;width:auto}
+.bar__logo svg{display:block;height:clamp(30px,9.6vw,40px);width:auto}
 .btn{display:inline-block;font:500 20px/1.2 var(--body);color:var(--white);background:var(--mts);border:0;border-radius:12px;padding:10px 18px;text-decoration:none;cursor:pointer;white-space:nowrap}
 .btn:hover{color:var(--bg);background:var(--white)}
 .btn:active{transform:translateY(1px)}
