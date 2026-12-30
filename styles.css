@@ -1,0 +1,135 @@
+/* НЭН × МТС, «Он взял с собой восемь тысяч солдат». Шрифты и красный — по гайду МТС «Телеком-гайд 2.0». Фон снят с фото зала. */
+@font-face{font-family:"MTS Wide";src:url(assets/fonts/MTSWide-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"MTS Text";src:url(assets/fonts/MTSText-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"MTS Text";src:url(assets/fonts/MTSText-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{
+  --bg:#0d0a09; --text:#f1e8df; --soft:#b9aca1; --men:#e8d6b0; --women:#ff78b4; --kids:#45b5ff; --mts:#ff0032; --white:#fff; --ink:#1d2023;
+  --head:"MTS Wide",Arial,sans-serif; --body:"MTS Text",Arial,sans-serif;
+  --pad:20px; --gap:20px; --sec:104px;
+}
+*{box-sizing:border-box;margin:0}
+html,body{overflow-x:clip}
+html{scroll-padding-top:120px;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font:400 18px/1.55 var(--body)}
+img,canvas{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--text);outline-offset:4px}
+p+p{margin-top:16px}
+h1,h2{font-family:var(--head);font-weight:500;overflow-wrap:break-word;min-width:0;text-wrap:balance}
+h2{font-size:28px;line-height:1.12}
+
+.ad{display:flex;gap:16px;max-width:calc(1200px + var(--pad)*2);height:32px;margin:auto;padding:0 var(--pad);align-items:center;color:var(--soft);font-size:14px;line-height:1;white-space:nowrap}
+.bar{position:sticky;top:0;height:68px;margin-bottom:-68px;z-index:5;padding:12px var(--pad);background:linear-gradient(var(--bg),transparent)}
+.bar--on{background:var(--bg)}
+.bar__in{max-width:1200px;margin:auto;display:flex;justify-content:space-between;align-items:center}
+.bar__logo svg{display:block;height:clamp(30px,9.6vw,40px);width:auto}
+.btn{display:inline-block;font:500 20px/1.2 var(--body);color:var(--white);background:var(--mts);border:0;border-radius:12px;padding:10px 18px;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn:hover{color:var(--bg);background:var(--white)}
+.btn:active{transform:translateY(1px)}
+.btn--line:disabled{opacity:.35;pointer-events:none}
+.btn--line{background:none;box-shadow:inset 0 0 0 2px var(--text);color:var(--text);flex:none}
+
+.hero{position:relative}
+.hero img{width:100%;height:56vh;height:56svh;object-fit:cover;object-position:50% 0}
+.hero picture{display:block;position:relative}
+.hero picture::after{content:"";position:absolute;inset:68% 0 0;background:linear-gradient(transparent,var(--bg))}
+.hero__text{position:relative;margin-top:12px;padding:0 var(--pad)}
+h1{font-size:44px;line-height:1}
+h1 span{display:block;font-size:22px;line-height:1.16;margin-top:14px}
+.hero__text p{margin-top:14px}
+.hero__when{color:var(--soft)}
+
+.sec{max-width:calc(1200px + var(--pad)*2);margin:auto;padding:var(--sec) var(--pad) 0}
+.cols>*+*{margin-top:20px}
+.mts{position:relative;margin:80px 0 44px;background:var(--mts);color:var(--white);font:500 20px/1.5 var(--body)}
+.mts::before,.mts::after{content:"";position:absolute;left:0;right:0}
+.mts::before{top:12px;height:24px;background:url(assets/img/plates-ink.svg) 0 0/32px 24px round no-repeat;background-repeat:round no-repeat}
+.mts::after{top:calc(100% - 1px);height:53px;background:url(assets/img/eave.svg) 0 0/60px 55px;background-repeat:round no-repeat}
+.mts__in{max-width:calc(1200px + var(--pad)*2);margin:auto;padding:64px var(--pad) 36px}
+.mts__orn{display:none}
+.red{color:var(--mts)}
+.sec+.sec::before{content:"";display:block;height:24px;margin-bottom:64px;background:url(assets/img/plates-sand.svg) 0 0/32px 24px;background-repeat:round no-repeat;opacity:.5}
+.num{display:block;font:400 56px/1 "Songti SC","STSong","Noto Serif CJK SC","Noto Serif SC","SimSun",serif;color:var(--men);margin-bottom:16px}
+
+.lead{font-size:20px}
+h2+p{margin-top:20px}
+.pack__box{margin-top:48px}
+.pack__name{font:500 22px/1.2 var(--head)}
+.pack ul{list-style:none;padding:0;margin-top:16px}
+.pack li{display:grid;grid-template-columns:128px minmax(0,1fr);gap:16px;align-items:baseline;padding:14px 0;border-top:1px solid #3a312b;line-height:1.35}
+.pack li b{font:500 40px/1 var(--head);color:var(--men);font-variant-numeric:tabular-nums}
+.pack .c-w b{color:var(--women)} .pack .c-k b{color:var(--kids)}
+.pack__note{margin-top:20px;color:var(--soft)}
+.pack li:has(small){align-items:end}
+.pack li small{display:block;font:500 16px/1.2 var(--body);margin-bottom:2px}
+b{font-weight:500}
+
+.faces__row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:40px}
+.faces__row img{width:100%;height:auto}
+
+.paint{position:relative;margin-top:40px;overflow:clip;cursor:crosshair;touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.paint img{width:100%;height:auto;aspect-ratio:3/5;object-fit:cover;pointer-events:none}
+.js .paint:not(.ready) img{opacity:0}
+.paint canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.paint.done canvas{opacity:0;transition:opacity .9s}
+.paint__hint{position:absolute;inset:auto 0 0;padding:96px 20px 24px;background:linear-gradient(transparent,var(--bg) 80%);font:500 22px/1.25 var(--head);text-align:center;text-wrap:balance;pointer-events:none;transition:opacity .4s}
+.paint__hand{position:absolute;left:0;top:0;width:72px;height:72px;margin:-18px 0 0 -34px;fill:var(--white);filter:drop-shadow(0 2px 6px #000);pointer-events:none;opacity:0;transition:opacity .4s}
+.paint.demo .paint__hand{opacity:1}
+.paint.touched .paint__hint,.paint.touched .paint__hand,html:not(.js) .paint__hint,html:not(.js) .paint__under button{opacity:0;visibility:hidden}
+.by-mouse{display:none}
+.paint__under{margin-top:16px;display:flex;flex-direction:column;align-items:flex-start;gap:16px;color:var(--soft)}
+.portal__pic{margin-top:40px}
+.portal img{width:100%;height:auto}
+
+.look ol{list-style:none;padding:0;margin-top:40px;display:grid;gap:28px}
+.look li b{display:block;font-size:22px;line-height:1.3;margin-bottom:8px}
+.look__more{margin-top:40px;color:var(--soft);max-width:680px}
+
+.foot{max-width:calc(1200px + var(--pad)*2);margin:var(--sec) auto 0;padding:24px var(--pad) 40px;color:var(--soft);font-size:16px}
+.foot p+p{margin-top:4px}
+
+@media (min-width:1000px){
+  :root{--pad:40px;--gap:48px;--sec:168px}
+  body{font-size:20px}
+  h2{font-size:44px;line-height:1.08}
+  .lead{font-size:26px;line-height:1.5}
+  .lead p{max-width:920px}
+  .bar{height:72px;margin-bottom:-72px}
+  .bar__logo svg{height:48px}
+  .cols{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--gap);align-items:start}
+  .cols>*+*{margin-top:0}
+  .mts{margin:112px 0 70px;font-size:26px;line-height:1.45}
+  .mts__in{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:96px;align-items:center;padding-top:88px;padding-bottom:56px}
+  .mts__orn{display:block;width:260px;height:260px}
+  .mts::before{top:16px}
+  .mts::after{height:86px;background-size:96px 88px}
+  .sec+.sec::before{margin-bottom:112px}
+  h2+p{margin-top:28px}
+  .pack{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 96px;align-items:start}
+  .pack::before{grid-column:1/-1}
+  .pack__box{margin-top:0}
+  .pack__name{font-size:28px}
+  .pack li{grid-template-columns:200px minmax(0,1fr);gap:24px;padding:18px 0}
+  .pack li b{font-size:60px}
+  .faces__row{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:56px}
+  .paint,.portal__pic{margin-top:56px}
+  .paint__hint{font-size:28px;padding-bottom:36px}
+  .paint__under{flex-direction:row;justify-content:space-between;align-items:center}
+  .look ol{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media (min-width:600px){.paint img{aspect-ratio:3/2}}
+@media (hover:hover) and (pointer:fine){.by-finger{display:none}.by-mouse{display:inline}}
+/* Десктоп: снимок опущен на 8vw, чтобы головы воинов начинались ниже текста */
+@media (min-width:1280px){
+  .hero{height:calc(100vh - 32px);min-height:640px;max-height:1200px;overflow:clip}
+  .hero picture{height:100%}
+  .hero img{height:100%;transform:translateY(8vw);-webkit-mask:linear-gradient(transparent,#000 14vw);mask:linear-gradient(transparent,#000 14vw)}
+  .hero picture::after{inset:75% 0 0}
+  .hero__text{position:absolute;margin:0;padding:0;top:96px;left:56%;width:min(41%,640px)}
+  .hero__text p{font-size:18px;margin-top:12px}
+  h1{font-size:clamp(44px,4vw,76px)}
+  h1 span{font-size:clamp(22px,1.7vw,30px);margin-top:10px}
+}
+@media (min-width:1600px){.hero__text{top:112px}.hero__text p{font-size:20px}}
