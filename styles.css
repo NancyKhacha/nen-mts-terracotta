@@ -26,12 +26,13 @@ h2{font-size:28px;line-height:1.12}
 .btn{display:inline-block;font:500 20px/1.2 var(--body);color:var(--white);background:var(--mts);border:0;border-radius:12px;padding:10px 18px;text-decoration:none;cursor:pointer;white-space:nowrap}
 .btn:hover{color:var(--bg);background:var(--white)}
 .btn:active{transform:translateY(1px)}
+.btn--line{background:none;box-shadow:inset 0 0 0 2px var(--text);color:var(--text);flex:none}
 
 .hero{position:relative}
-.hero img{width:100%;height:62vh;height:62svh;object-fit:cover;object-position:50% 0}
+.hero img{width:100%;height:56vh;height:56svh;object-fit:cover;object-position:50% 0}
 .hero picture{display:block;position:relative}
-.hero picture::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,var(--bg))}
-.hero__text{position:relative;margin-top:-72px;padding:0 var(--pad)}
+.hero picture::after{content:"";position:absolute;inset:68% 0 0;background:linear-gradient(transparent,var(--bg))}
+.hero__text{position:relative;margin-top:12px;padding:0 var(--pad)}
 h1{font-size:44px;line-height:1}
 h1 span{display:block;font-size:22px;line-height:1.16;margin-top:14px}
 .hero__text p{margin-top:14px}
@@ -58,13 +59,24 @@ h2+p{margin-top:20px}
 .pack li b{font:500 40px/1 var(--head);color:var(--men);font-variant-numeric:tabular-nums}
 .pack .c-w b{color:var(--women)} .pack .c-k b{color:var(--kids)}
 .pack__note{margin-top:20px;color:var(--soft)}
+.pack li:has(small){align-items:end}
+.pack li small{display:block;font:500 16px/1.2 var(--body);margin-bottom:2px}
 b{font-weight:500}
 
 .faces__row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:40px}
 .faces__row img{width:100%;height:auto}
 
-.show{display:block;margin-top:40px}
-.show img{width:100%;height:auto}
+.paint{position:relative;margin-top:40px;overflow:clip;cursor:crosshair;touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.paint img{width:100%;height:auto;aspect-ratio:3/5;object-fit:cover;pointer-events:none}
+.js .paint:not(.ready) img{opacity:0}
+.paint canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.paint.done canvas{opacity:0;transition:opacity .9s}
+.paint__hint{position:absolute;inset:auto 0 0;padding:96px 20px 24px;background:linear-gradient(transparent,var(--bg) 80%);font:500 22px/1.25 var(--head);text-align:center;text-wrap:balance;pointer-events:none;transition:opacity .4s}
+.paint__hand{position:absolute;left:0;top:0;width:72px;height:72px;margin:-18px 0 0 -34px;fill:var(--white);filter:drop-shadow(0 2px 6px #000);pointer-events:none;opacity:0;transition:opacity .4s}
+.paint.demo .paint__hand{opacity:1}
+.paint.touched .paint__hint,.paint.touched .paint__hand,html:not(.js) .paint__hint,html:not(.js) .paint__under button{opacity:0;visibility:hidden}
+.by-mouse{display:none}
+.paint__under{margin-top:16px;display:flex;flex-direction:column;align-items:flex-start;gap:16px;color:var(--soft)}
 .portal__pic{margin-top:40px}
 .portal img{width:100%;height:auto}
 
@@ -82,14 +94,6 @@ b{font-weight:500}
   .lead{font-size:26px;line-height:1.5}
   .lead p{max-width:920px}
   .bar__logo svg{height:48px}
-  .hero{height:100vh;min-height:640px;max-height:1200px;overflow:clip}
-  .hero picture{height:100%}
-  .hero img{height:100%;object-position:50% 0}
-  .hero picture::after{inset:75% 0 0}
-  .hero__text{position:absolute;margin:0;padding:0;top:112px;left:56%;width:min(41%,640px)}
-  h1{font-size:clamp(44px,4.4vw,80px)}
-  h1 span{font-size:clamp(22px,1.8vw,32px)}
-  .hero__text p{margin-top:12px}
   .cols{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--gap);align-items:start}
   .cols>*+*{margin-top:0}
   .mts{margin:112px 0 70px;font-size:26px;line-height:1.45}
@@ -106,9 +110,23 @@ b{font-weight:500}
   .pack li{grid-template-columns:200px minmax(0,1fr);gap:24px;padding:18px 0}
   .pack li b{font-size:60px}
   .faces__row{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:56px}
-  .show,.portal__pic{margin-top:56px}
+  .paint,.portal__pic{margin-top:56px}
+  .paint__hint{font-size:28px;padding-bottom:36px}
+  .paint__under{flex-direction:row;justify-content:space-between;align-items:center}
   .look ol{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
 }
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-@media (min-width:600px) and (max-width:999px){.hero__text{margin-top:-40px}}
-@media (min-width:1000px) and (max-width:1599px){.hero__text{top:96px}.hero__text p{font-size:18px;margin-top:12px}h1{font-size:clamp(44px,4vw,60px)}h1 span{font-size:22px;margin-top:10px}}
+@media (min-width:600px){.paint img{aspect-ratio:3/2}}
+@media (hover:hover) and (pointer:fine){.by-finger{display:none}.by-mouse{display:inline}}
+/* Десктоп: снимок опущен на 8vw, чтобы головы воинов начинались ниже текста */
+@media (min-width:1280px){
+  .hero{height:100vh;min-height:640px;max-height:1200px;overflow:clip}
+  .hero picture{height:100%}
+  .hero img{height:100%;transform:translateY(8vw);-webkit-mask:linear-gradient(transparent,#000 14vw);mask:linear-gradient(transparent,#000 14vw)}
+  .hero picture::after{inset:75% 0 0}
+  .hero__text{position:absolute;margin:0;padding:0;top:96px;left:56%;width:min(41%,640px)}
+  .hero__text p{font-size:18px;margin-top:12px}
+  h1{font-size:clamp(44px,4vw,76px)}
+  h1 span{font-size:clamp(22px,1.7vw,30px);margin-top:10px}
+}
+@media (min-width:1600px){.hero__text{top:112px}.hero__text p{font-size:20px}}
